@@ -55,7 +55,7 @@ class ValidationConnector @Inject() (http: HttpClientV2, config: FrontendAppConf
       }
       .recover { case NonFatal(e) =>
         if (e.getMessage contains "Invalid XML") {
-          logger.warn(s"XML parsing failed. The XML parser in country-by-country-reporting backend has thrown the exception: $e")
+          logger.warn(s"XML parsing failed. The XML parser in country-by-country-reporting backend has thrown the exception", e)
           Left(InvalidXmlError(e.getMessage))
         } else {
           logger.error(s"Remote service timed out. The XML parser in country-by-country-reporting backend backend has thrown the exception", e)
